@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Stone Paper Scissor Game</title>
+</head>
+<body>
+  <h1>Stone Paper Scissor Game</h1>
+  <h2>Let's Start the Game</h2>
+
+  <label for="input">It's Your Turn (type Stone, Paper, or Scissor):</label><br>
+  <input type="text" id="input" name="fname"><br><br>
+
+  <button onclick="starts()">Submit</button>
+
+  <p id="demo"></p>
+
+  <script>
+    function starts() {
+      let player = document.getElementById("input").value.toLowerCase();
+      let randomValue = Math.floor(Math.random() * 3);
+      let computer = "";
+
+      if (randomValue === 0) {
+        computer = "stone";
+      } else if (randomValue === 1) {
+        computer = "paper";
+      } else {
+        computer = "scissor";
+      }
+
+      let result = "";
+
+      if (player === computer) {
+        result = "It's a tie!";
+      } 
+      else if (
+        (player === "stone" && computer === "scissor") ||
+        (player === "paper" && computer === "stone") ||
+        (player === "scissor" && computer === "paper")
+      ) {
+        result = "You win!";
+      } 
+      else if (player === "stone" || player === "paper" || player === "scissor") {
+        result = "You lose!";
+      } 
+      else {
+        result = "Invalid input! Please type Stone, Paper, or Scissor.";
+      }
+
+      document.getElementById("demo").innerHTML =
+        "Computer chose: " + computer + "<br>" + result;
+    }
+  </script>
+</body>
+</html>
